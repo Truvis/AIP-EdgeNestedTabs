@@ -224,10 +224,11 @@ release/tabtint-1.2.0-store.zip   Ready-to-install package (identical to tabtint
 tabtint/src/                      Extension source: load this folder unpacked to develop
 tabtint/tests/                    100 end-to-end tests (Playwright + real Chromium)
 tabtint/scripts/package.py        Builds the store zip, or a signed CRX + update.xml
+tabtint/scripts/screenshots.py    Regenerates the screenshots in docs/screenshots
 tabtint/README.md                 Engineering notes: platform limits with sources, design,
                                   packaging, store and policy deployment
 tabtint/CHANGELOG.md              What changed in 1.2.0 and why
-docs/screenshots/                 Images used in this README
+docs/screenshots/                 Images used in this README (made by screenshots.py)
 ```
 
 ## Develop and test
@@ -252,9 +253,29 @@ python3 scripts/package.py
 
 The command writes `dist/tabtint-<version>.zip`. `--crx` also builds a signed CRX for self-hosting and creates `keys/tabtint.pem`. **That key is the extension ID: keep it out of git** (`.gitignore` already excludes `keys/`, `dist/`, `build/` and `*.pem`). The full instructions for Windows, macOS and Linux are in [tabtint/README.md §7 and §8](tabtint/README.md#7-develop-and-test).
 
+### Regenerate the screenshots
+
+`scripts/screenshots.py` rebuilds every picture in this README from the current `src/`. It runs on Linux, in a private virtual display, so it doesn't touch your desktop. It needs Xvfb, xdotool, Playwright, Pillow, and Chrome for Testing or Chromium. From the `tabtint/` folder:
+
+```bash
+sudo apt-get install -y xvfb xdotool
+```
+
+```bash
+python3 -m pip install playwright pillow
+```
+
+```bash
+CHROME=/path/to/chrome-for-testing/chrome python3 scripts/screenshots.py --out ../docs/screenshots
+```
+
+Without `--out`, the images go to `dist/screenshots/`, so you can compare them before replacing the ones in `docs/`. A run takes about 25 seconds. It stops with an error, instead of saving misleading pictures, if the in-browser self-test fails or the tabs don't end up grouped, renamed and tinted as expected. Apart from the self-test's random temporary category name, two runs on the same browser build give pixel-identical images.
+
+Edge isn't covered: the script needs a browser that accepts `--load-extension` on Linux.
+
 ## About the screenshots
 
-All of the pictures are real captures of TabTint 1.2.0 running in Chrome for Testing 158 on Linux at 2x scale.
+All of the pictures are real captures of TabTint 1.2.0 running in Chrome for Testing 158 on Linux at 2x scale. [`tabtint/scripts/screenshots.py`](tabtint/scripts/screenshots.py) makes all of them, so they can be redone for every release (see [Regenerate the screenshots](#regenerate-the-screenshots)).
 
 - **How they were taken.** The extension was loaded unpacked from `tabtint/src`. The popup and sidebar were opened with their real shortcuts, and the settings were entered through TabTint's own popup.
 - **The websites are fake.** They're local demo pages on reserved names (`*.example.com`, `*.staging.test`, RFC 2606), so no real site or brand appears.
