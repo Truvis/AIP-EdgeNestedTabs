@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TabTint self-test</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="selftest.css">
+</head>
+<body>
+  <main>
+    <h1>TabTint self-test</h1>
+    <p class="lede">Runs TabTint's real code against this browser and reports what works.
+      It opens three temporary tabs and a temporary category, then removes them. It may open the
+      sidebar; close it afterwards if you don't want it.</p>
+    <div class="bar">
+      <button id="run" type="button">Run self-test</button>
+      <button id="copy" type="button" class="secondary" hidden>Copy results</button>
+      <span id="summary" role="status"></span>
+    </div>
+    <ol id="results"></ol>
+  </main>
+  <!-- keeper.js is the same file TabTint injects into web pages; here it runs in this page. -->
+  <script src="keeper.js"></script>
+  <script type="module" src="selftest.js"></script>
+</body>
+</html>

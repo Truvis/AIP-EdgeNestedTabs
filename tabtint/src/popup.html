@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TabTint</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img id="fav" alt="" width="16" height="16">
+    <span id="host">—</span>
+  </header>
+
+  <label class="field">
+    <span>Tab title</span>
+    <input id="title" type="text" spellcheck="false" autocomplete="off"
+           placeholder="e.g. PROD · {title}">
+    <small><code>{title}</code> = page's own title, <code>{host}</code> = hostname. Empty = don't rename.</small>
+  </label>
+
+  <label class="field">
+    <span>Category</span>
+    <select id="category"><option value="">— none —</option></select>
+    <small id="catNote" hidden>Color comes from the category (change it in the sidebar).</small>
+  </label>
+
+  <div class="field" id="colorField">
+    <span>Color</span>
+    <div id="swatches" role="radiogroup" aria-label="Tab color"></div>
+  </div>
+
+  <div class="opts">
+    <label><input id="useGroup" type="checkbox" checked> Color via tab group</label>
+    <input id="label" type="text" placeholder="group label (optional)" spellcheck="false">
+    <label><input id="favicon" type="checkbox" checked> Tint favicon</label>
+    <label title="Asks for access to this site so TabTint can put the name and icon back when the page reloads"><input id="persist" type="checkbox" checked> Keep after reload (this site)</label>
+    <label><input id="siteRule" type="checkbox"> Apply to every tab on
+      <select id="ruleScope"></select></label>
+  </div>
+
+  <p id="warn" hidden></p>
+
+  <div class="actions">
+    <button id="openPanel" type="button" class="secondary" title="Open the categories sidebar">Sidebar</button>
+    <span class="spacer"></span>
+    <button id="clear" type="button" class="secondary">Clear</button>
+    <button id="apply" type="button">Apply</button>
+  </div>
+  <p id="status" role="status"></p>
+
+  <details id="rulesBox">
+    <summary>Site rules (<span id="ruleCount">0</span>)</summary>
+    <ul id="rules"></ul>
+  </details>
+
+  <footer><a id="selftest" href="#" title="Check that TabTint works in this browser">Self-test</a></footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

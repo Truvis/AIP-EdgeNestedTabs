@@ -1,0 +1,7 @@
+<!doctype html><html><head><title>Shop</title><link rel="icon" href="/fav.png"></head><body>
+<script>
+// The common "come back!" trick: remember the title when the tab loses focus, restore it later.
+let saved = null;
+window.leave = () => { saved = document.title; document.title = "Come back!"; };
+window.back = () => { document.title = saved; };
+</script></body></html>

@@ -1,0 +1,6 @@
+<!doctype html><html><head><title>SPA Home</title><link rel="icon" href="/fav.png"></head><body>
+<script>
+window.route = (n) => { document.title = n; };
+window.replaceTitleEl = (n) => { const t=document.querySelector('title'); t.remove(); const x=document.createElement('title'); x.textContent=n; document.head.appendChild(x); };
+window.addIcon = () => { const l=document.createElement('link'); l.rel='icon'; l.href='/fav.png?x'; document.head.appendChild(l); };
+</script></body></html>

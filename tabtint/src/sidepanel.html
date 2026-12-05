@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TabTint categories</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <h1>Categories</h1>
+    <button id="addCat" type="button" title="New category">+ Category</button>
+  </header>
+
+  <form id="newCat" hidden>
+    <input id="newCatName" type="text" placeholder="Category name" maxlength="60" spellcheck="false" autocomplete="off">
+  </form>
+
+  <div id="perm" class="banner" hidden>
+    Tab titles are hidden until TabTint may read them.
+    <button id="grant" type="button">Allow</button>
+  </div>
+  <p id="err" class="banner error" role="alert" hidden></p>
+
+  <input id="filter" type="search" placeholder="Filter tabs" spellcheck="false" autocomplete="off">
+
+  <main id="tree" aria-label="Tabs by category"></main>
+
+  <footer>Drag tabs onto a category. Double-click a name to rename.</footer>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

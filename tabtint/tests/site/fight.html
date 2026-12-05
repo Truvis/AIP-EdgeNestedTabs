@@ -1,0 +1,8 @@
+<!doctype html><html><head><title>Enforced</title><link rel="icon" href="/fav.png"></head><body>
+<script>
+// A page that enforces its own title with a MutationObserver (worst case for a renamer).
+window.fights = 0;
+new MutationObserver(() => {
+  if (document.title !== "Enforced") { window.fights++; document.title = "Enforced"; }
+}).observe(document.head, { subtree: true, childList: true, characterData: true });
+</script></body></html>

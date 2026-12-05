@@ -1,0 +1,10 @@
+# Build outputs from tabtint/scripts/package.py and the test suite
+tabtint/dist/
+tabtint/build/
+# CRX signing key: it defines the extension ID. Never commit it.
+tabtint/keys/
+*.pem
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/

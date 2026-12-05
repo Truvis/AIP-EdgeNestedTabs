@@ -1,0 +1,81 @@
+:root {
+  --bg: #ffffff; --fg: #1b1f24; --muted: #5d6670; --line: #e1e5ea; --hover: #f1f3f5;
+  --field: #f4f6f8; --accent: #0f6cbd; --accent-fg: #fff; --drop: #e5f0fb;
+  --warn: #8a5a00; --warn-bg: #fff4d6; --err: #a4262c; --err-bg: #fde7e9;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1f2125; --fg: #e8eaed; --muted: #9aa0a6; --line: #34373c; --hover: #2a2d32;
+    --field: #2a2d32; --accent: #4ea1ff; --accent-fg: #0b1220; --drop: #1d3550;
+    --warn: #ffd27a; --warn-bg: #3a2f12; --err: #ff9aa2; --err-bg: #3d1d20;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+body { font: 13px/1.35 "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; padding: 10px 8px 8px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 8px; }
+h1 { font-size: 14px; margin: 0; }
+button {
+  font: inherit; cursor: pointer; border-radius: 6px; padding: 3px 10px; font-weight: 600;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--accent-fg);
+}
+input[type=text], input[type=search] {
+  width: 100%; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--field); color: var(--fg); font: inherit;
+}
+#newCat { padding: 0 4px 8px; }
+#filter { margin: 0 0 8px; }
+.banner { margin: 0 0 8px; padding: 6px 8px; border-radius: 6px; background: var(--warn-bg); color: var(--warn); font-size: 12px; }
+.banner button { margin-left: 6px; padding: 1px 8px; }
+.banner.error { background: var(--err-bg); color: var(--err); }
+footer { color: var(--muted); font-size: 11px; padding: 8px 4px 0; border-top: 1px solid var(--line); margin-top: 8px; }
+
+/* tree */
+.cat { margin-bottom: 2px; }
+.cat.sub { margin-left: 14px; }
+.row {
+  display: flex; align-items: center; gap: 6px; padding: 3px 4px; border-radius: 6px; min-height: 26px;
+}
+.row:hover, .row:focus-within { background: var(--hover); }
+.row.drop { background: var(--drop); outline: 1px dashed var(--accent); }
+.caret {
+  width: 16px; height: 16px; padding: 0; border: 0; background: none; color: var(--muted);
+  font-size: 10px; line-height: 16px; font-weight: 400; flex: none;
+}
+.dot { width: 12px; height: 12px; border-radius: 50%; flex: none; border: 0; padding: 0; }
+.dot.inherit { box-shadow: inset 0 0 0 2px var(--bg); }
+.name { flex: 1; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sub .name { font-weight: 500; }
+.count { color: var(--muted); font-size: 11px; }
+.acts { display: none; gap: 2px; }
+.row:hover .acts, .row:focus-within .acts { display: flex; }
+.acts button {
+  padding: 0 5px; font-size: 12px; font-weight: 500; background: transparent; color: var(--muted);
+  border: 1px solid transparent;
+}
+.acts button:hover { border-color: var(--line); color: var(--fg); }
+.acts button.confirm { color: var(--err); border-color: var(--err); }
+.rename { flex: 1; padding: 1px 6px !important; }
+.swatches { display: flex; gap: 5px; flex-wrap: wrap; padding: 4px 4px 6px 26px; }
+.swatches button { width: 18px; height: 18px; border-radius: 50%; padding: 0; border: 2px solid transparent; }
+.swatches button[aria-pressed=true] { border-color: var(--fg); }
+.swatches button.inherit { background: transparent; border: 2px dashed var(--muted); }
+
+.tabs { list-style: none; margin: 0; padding: 0 0 2px 22px; }
+.sub .tabs { padding-left: 22px; }
+.tab {
+  display: flex; align-items: center; gap: 6px; padding: 3px 4px; border-radius: 6px; cursor: default;
+}
+.tab:hover { background: var(--hover); }
+.tab.active { background: var(--drop); }
+.tab.dragging { opacity: 0.4; }
+.tab img, .tab .noicon { width: 16px; height: 16px; flex: none; }
+.tab .noicon { border-radius: 3px; background: var(--line); }
+.tab .t { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tab .x {
+  visibility: hidden; padding: 0 5px; background: transparent; color: var(--muted); border: 0; font-weight: 400;
+}
+.tab:hover .x, .tab:focus-within .x { visibility: visible; }
+.section-label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
+.empty { color: var(--muted); font-size: 12px; padding: 2px 4px 4px 26px; }

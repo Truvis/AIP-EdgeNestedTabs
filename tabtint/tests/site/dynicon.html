@@ -1,0 +1,8 @@
+<!doctype html><html><head><title>Dyn Icon</title><link rel="icon" href="/fav.png"></head><body>
+<script>
+// Typical "unread badge" pattern: find the icon link and swap its href.
+window.swapIcon = (href) => { document.querySelector("link[rel~='icon']").href = href; };
+// Variant: app keeps a reference to its own link element from page load.
+const own = document.querySelector("link[rel~='icon']");
+window.swapOwn = (href) => { own.href = href; };
+</script></body></html>
