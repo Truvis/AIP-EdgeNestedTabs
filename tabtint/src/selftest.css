@@ -1,0 +1,37 @@
+:root {
+  --bg: #ffffff; --fg: #1b1f24; --muted: #5d6670; --line: #e1e5ea;
+  --accent: #0f6cbd; --accent-fg: #fff;
+  --pass: #107c41; --fail: #b3261e; --skip: #8a5a00; --info: #5d6670;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1f2125; --fg: #e8eaed; --muted: #9aa0a6; --line: #34373c;
+    --accent: #4ea1ff; --accent-fg: #0b1220;
+    --pass: #6cc795; --fail: #ff9aa2; --skip: #ffd27a; --info: #9aa0a6;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.45 "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 28px 16px 40px; }
+h1 { font-size: 20px; margin: 0 0 6px; }
+.lede { color: var(--muted); margin: 0 0 16px; }
+.bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+button {
+  font: inherit; font-weight: 600; padding: 6px 14px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--accent-fg);
+}
+button.secondary { background: transparent; color: var(--fg); border-color: var(--line); }
+button:disabled { opacity: .55; cursor: default; }
+#summary { font-weight: 600; }
+#results { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+#results li { display: grid; grid-template-columns: 52px 1fr; gap: 2px 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+#results .tag { font-size: 11px; font-weight: 700; letter-spacing: .04em; padding-top: 2px; }
+#results .pass .tag { color: var(--pass); }
+#results .fail .tag { color: var(--fail); }
+#results .skip .tag { color: var(--skip); }
+#results .info .tag { color: var(--info); }
+#results .detail { grid-column: 2; color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
+#results .fail .detail { color: var(--fail); }
+#results li.section { display: block; padding: 14px 0 4px; border-bottom: 0; font-size: 11px; font-weight: 700;
+  letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }

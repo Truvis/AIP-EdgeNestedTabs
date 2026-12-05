@@ -1,0 +1,5 @@
+<!doctype html><html><head><title>Scrolling news ticker</title></head><body>
+<script>
+// Scrolling title: every tick is derived from whatever the title currently is.
+window.tick = () => { const t = document.title; document.title = t.slice(1) + t[0]; };
+</script></body></html>

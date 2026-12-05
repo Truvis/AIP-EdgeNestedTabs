@@ -1,0 +1,14 @@
+<!doctype html><html><head><title>Icon Fight</title><link id="mine" rel="icon" href="/fav.png"></head><body>
+<script>
+// A page that insists on its own favicon: removes any other icon link and puts its own back.
+window.iconFights = 0;
+const mine = document.getElementById("mine");
+new MutationObserver(() => {
+  const links = [...document.querySelectorAll("link[rel~='icon']")];
+  if (links.length !== 1 || links[0] !== mine) {
+    window.iconFights++;
+    for (const l of links) if (l !== mine) l.remove();
+    if (!mine.isConnected) document.head.appendChild(mine);
+  }
+}).observe(document.head, { childList: true, subtree: true, attributes: true });
+</script></body></html>
